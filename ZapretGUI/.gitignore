@@ -1,0 +1,17 @@
+# Build outputs
+bin/
+obj/
+
+# Generated embedded payloads (packed on build)
+Payload/*.zip
+
+# User / IDE files
+*.user
+*.userosscache
+*.suo
+.vs/
+.vscode/
+.idea/
+
+# Logs
+*.log

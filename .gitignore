@@ -1,0 +1,31 @@
+# .NET Build outputs
+**/bin/
+**/obj/
+**/Payload/*.zip
+
+# Large binaries and archives in root
+*.exe
+*.zip
+*.lnk
+Release/
+
+# Neighbor projects
+DiskLens/
+DiskLensRelease/
+
+# User & IDE files
+*.user
+*.userosscache
+*.suo
+.vs/
+.vscode/
+.idea/
+
+# OS files
+Thumbs.db
+Desktop.ini
+
+# Logs & temp
+*.log
+*.tmp
+_backups/

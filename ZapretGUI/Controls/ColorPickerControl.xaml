@@ -1,0 +1,251 @@
+<UserControl x:Class="ZapretGUI.Controls.ColorPickerControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignWidth="560">
+
+    <UserControl.Resources>
+        <!-- Modern Round Swatch Button Style -->
+        <Style x:Key="SwatchButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="24"/>
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="Margin" Value="0,0,5,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="swatchBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="12">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="swatchBorder" Property="BorderBrush" Value="#FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Square Action Button Style -->
+        <Style x:Key="SquareActionBtn" TargetType="Button">
+            <Setter Property="Background" Value="#111A2C"/>
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="BorderBrush" Value="#1E2C44"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="#1A2942"/>
+                                <Setter TargetName="b" Property="BorderBrush" Value="#38BDF8"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Toggle Button Style -->
+        <Style x:Key="SquareToggleBtn" TargetType="ToggleButton">
+            <Setter Property="Background" Value="#111A2C"/>
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="BorderBrush" Value="#1E2C44"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="#1A2942"/>
+                                <Setter TargetName="b" Property="BorderBrush" Value="#38BDF8"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="#172A4A"/>
+                                <Setter TargetName="b" Property="BorderBrush" Value="#38BDF8"/>
+                                <Setter Property="Foreground" Value="#38BDF8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Border Background="{DynamicResource Brush.SubCard}"
+            BorderBrush="{DynamicResource Brush.BorderHover}"
+            BorderThickness="1"
+            CornerRadius="10"
+            Padding="14,12"
+            Margin="0,0,0,12">
+        <StackPanel>
+            <!-- HEADER ROW -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Column: Title & Description (Wrapped and strictly constrained) -->
+                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,14,0">
+                    <TextBlock x:Name="TxtTitle" Text="ЦВЕТ" FontSize="12" FontWeight="Bold" Foreground="#FFFFFF"/>
+                    <TextBlock x:Name="TxtDesc" Text="Описание..." FontSize="11" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                </StackPanel>
+
+                <!-- Right Column: Swatch + Hex Input + Reset + Palette Toggle -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <!-- Live Color Swatch Badge -->
+                    <Border x:Name="BadgeColor" Width="26" Height="26" CornerRadius="13" BorderBrush="#FFFFFF" BorderThickness="1.5" Margin="0,0,8,0">
+                        <Border.Background>
+                            <SolidColorBrush x:Name="BadgeColorBrush" Color="#070B14"/>
+                        </Border.Background>
+                    </Border>
+
+                    <!-- Hex Input Box with Validation Border -->
+                    <Border x:Name="HexBorder" Background="#060911" BorderBrush="#1E2A40" BorderThickness="1" CornerRadius="6" Width="82" Height="28" Margin="0,0,6,0">
+                        <TextBox x:Name="TbHex"
+                                 Background="Transparent"
+                                 Foreground="#FFFFFF"
+                                 BorderThickness="0"
+                                 FontSize="12"
+                                 FontWeight="SemiBold"
+                                 TextAlignment="Center"
+                                 VerticalContentAlignment="Center"
+                                 MaxLength="7"
+                                 KeyDown="TbHex_KeyDown"
+                                 LostFocus="TbHex_LostFocus"/>
+                    </Border>
+
+                    <!-- Reset to Default Button -->
+                    <Button x:Name="BtnReset" Content="↺" ToolTip="Сбросить к значению по умолчанию"
+                            Width="28" Height="28" Margin="0,0,6,0" Style="{StaticResource SquareActionBtn}" Click="BtnReset_Click"/>
+
+                    <!-- Expand/Collapse Interactive Palette Button -->
+                    <ToggleButton x:Name="TogglePalette" Content="🎨" ToolTip="Открыть/закрыть цветовую палитру"
+                                  Width="28" Height="28" Style="{StaticResource SquareToggleBtn}" Click="TogglePalette_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- COLLAPSIBLE HSV PALETTE + PRESETS + RECENT COLORS -->
+            <StackPanel x:Name="PalettePanel" Visibility="Collapsed" Margin="0,10,0,0">
+                <Border Height="1" Background="{DynamicResource Brush.Border}" Margin="0,0,0,12"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="175"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- LEFT COLUMN: S/V SQUARE + HUE SLIDER -->
+                    <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                        <!-- Saturation / Value Area (GPU LinearGradientBrush Layering) -->
+                        <Border CornerRadius="8" ClipToBounds="True" Height="130"
+                                BorderBrush="#1E2C44" BorderThickness="1" Margin="0,0,0,8">
+                            <Grid x:Name="SvPlane" Background="Transparent"
+                                  ClipToBounds="True"
+                                  MouseDown="SvPlane_MouseDown"
+                                  MouseMove="SvPlane_MouseMove"
+                                  MouseUp="SvPlane_MouseUp">
+                                <!-- Layer 1: Solid Pure Hue -->
+                                <Rectangle x:Name="PureHueRect">
+                                    <Rectangle.Fill>
+                                        <SolidColorBrush x:Name="PureHueBrush" Color="#FF0000"/>
+                                    </Rectangle.Fill>
+                                </Rectangle>
+
+                                <!-- Layer 2: Horizontal White to Transparent Gradient (Saturation) -->
+                                <Rectangle>
+                                    <Rectangle.Fill>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                            <GradientStop Color="#FFFFFFFF" Offset="0"/>
+                                            <GradientStop Color="#00FFFFFF" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Rectangle.Fill>
+                                </Rectangle>
+
+                                <!-- Layer 3: Vertical Transparent to Black Gradient (Value/Brightness) -->
+                                <Rectangle>
+                                    <Rectangle.Fill>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="#00000000" Offset="0"/>
+                                            <GradientStop Color="#FF000000" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Rectangle.Fill>
+                                </Rectangle>
+
+                                <!-- Saturation / Value Marker -->
+                                <Canvas IsHitTestVisible="False">
+                                    <Ellipse x:Name="SvMarker" Width="14" Height="14"
+                                             Stroke="#FFFFFF" StrokeThickness="2" Fill="Transparent" Margin="-7,-7,0,0">
+                                        <Ellipse.Effect>
+                                            <DropShadowEffect BlurRadius="4" ShadowDepth="0" Color="#000000" Opacity="0.9"/>
+                                        </Ellipse.Effect>
+                                    </Ellipse>
+                                </Canvas>
+                            </Grid>
+                        </Border>
+
+                        <!-- Hue Spectrum Slider Bar -->
+                        <Border CornerRadius="6" ClipToBounds="True" Height="14"
+                                BorderBrush="#1E2C44" BorderThickness="1">
+                            <Grid x:Name="HuePlane" Background="Transparent"
+                                  ClipToBounds="True"
+                                  MouseDown="HuePlane_MouseDown"
+                                  MouseMove="HuePlane_MouseMove"
+                                  MouseUp="HuePlane_MouseUp">
+                                <Rectangle>
+                                    <Rectangle.Fill>
+                                        <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                            <GradientStop Color="#FF0000" Offset="0.000"/>
+                                            <GradientStop Color="#FFFF00" Offset="0.167"/>
+                                            <GradientStop Color="#00FF00" Offset="0.333"/>
+                                            <GradientStop Color="#00FFFF" Offset="0.500"/>
+                                            <GradientStop Color="#0000FF" Offset="0.667"/>
+                                            <GradientStop Color="#FF00FF" Offset="0.833"/>
+                                            <GradientStop Color="#FF0000" Offset="1.000"/>
+                                        </LinearGradientBrush>
+                                    </Rectangle.Fill>
+                                </Rectangle>
+
+                                <!-- Hue Marker -->
+                                <Canvas IsHitTestVisible="False">
+                                    <Border x:Name="HueMarker" Width="6" Height="16" CornerRadius="2"
+                                            Background="#FFFFFF" BorderBrush="#000000" BorderThickness="1" Margin="-3,-1,0,0"/>
+                                </Canvas>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- RIGHT COLUMN: PRESETS + RECENT COLORS -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Top">
+                        <!-- Presets Section -->
+                        <TextBlock Text="ПРЕСЕТЫ" FontSize="11" FontWeight="SemiBold" Foreground="#64748B" Margin="0,0,0,4"/>
+                        <WrapPanel x:Name="PanelPresets" Margin="0,0,0,8"/>
+
+                        <!-- Recent Colors Section -->
+                        <TextBlock Text="МОИ ЦВЕТА" FontSize="11" FontWeight="SemiBold" Foreground="#64748B" Margin="0,0,0,4"/>
+                        <WrapPanel x:Name="PanelRecents"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>
