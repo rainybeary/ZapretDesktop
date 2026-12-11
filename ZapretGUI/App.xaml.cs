@@ -38,6 +38,22 @@ public partial class App : WpfApp
     [DllImport("user32.dll")]
     private static extern bool AllowSetForegroundWindow(int dwProcessId);
 
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool SetProcessWorkingSetSize(IntPtr hProcess, IntPtr dwMinimumWorkingSetSize, IntPtr dwMaximumWorkingSetSize);
+
+    internal static void TrimMemory(bool compactGc)
+    {
+        try
+        {
+            if (compactGc)
+            {
+                GC.Collect(2, GCCollectionMode.Optimized, blocking: false);
+            }
+            SetProcessWorkingSetSize(Process.GetCurrentProcess().Handle, (IntPtr)(-1), (IntPtr)(-1));
+        }
+        catch { }
+    }
+
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
@@ -119,6 +135,8 @@ public partial class App : WpfApp
             Services.PayloadExtractor.EnsureExtracted();
         }
         catch { }
+
+        _ = System.Threading.Tasks.Task.Delay(2500).ContinueWith(_ => TrimMemory(compactGc: true));
 
         AppDomain.CurrentDomain.UnhandledException += (s, args) =>
         {

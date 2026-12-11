@@ -444,6 +444,7 @@ public partial class MainWindow : Window
         {
             _viewModel.PauseTimers();
             Hide();
+            App.TrimMemory(compactGc: true);
             _notifyIcon?.ShowBalloonTip(1500, "ZapretDesktop", "Приложение свернуто в системный трей.", Forms.ToolTipIcon.Info);
         }
         else
@@ -465,6 +466,7 @@ public partial class MainWindow : Window
             e.Cancel = true;
             _viewModel.PauseTimers();
             Hide();
+            App.TrimMemory(compactGc: true);
             return;
         }
 

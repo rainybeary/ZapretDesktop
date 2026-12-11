@@ -260,15 +260,27 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="20" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
+                        <Grid RenderTransformOrigin="0.5,0.5">
+                            <Grid.RenderTransform><ScaleTransform x:Name="PillScale" ScaleX="1" ScaleY="1"/></Grid.RenderTransform>
+                            <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="20"/>
+                            <Border x:Name="hover" CornerRadius="20" Background="{DynamicResource Brush.PrimaryHover}" Opacity="0" IsHitTestVisible="False"/>
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource Brush.PrimaryHover}"/>
+                                <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+                                <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.16"/></Storyboard></BeginStoryboard></Trigger.ExitActions>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="bd" Property="Opacity" Value="0.85"/>
+                                <Setter TargetName="bd" Property="Opacity" Value="0.88"/>
+                                <Trigger.EnterActions><BeginStoryboard><Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="PillScale" Storyboard.TargetProperty="ScaleX" To="0.97" Duration="0:0:0.08"/>
+                                    <DoubleAnimation Storyboard.TargetName="PillScale" Storyboard.TargetProperty="ScaleY" To="0.97" Duration="0:0:0.08"/>
+                                </Storyboard></BeginStoryboard></Trigger.EnterActions>
+                                <Trigger.ExitActions><BeginStoryboard><Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="PillScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.15"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+                                    <DoubleAnimation Storyboard.TargetName="PillScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.15"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+                                </Storyboard></BeginStoryboard></Trigger.ExitActions>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter TargetName="bd" Property="Opacity" Value="0.45"/>
@@ -285,18 +297,27 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Grid>
-                            <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource Brush.GlassEdge}" BorderThickness="1" CornerRadius="20" Padding="{TemplateBinding Padding}">
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
+                        <Grid RenderTransformOrigin="0.5,0.5">
+                            <Grid.RenderTransform><ScaleTransform x:Name="GlassScale" ScaleX="1" ScaleY="1"/></Grid.RenderTransform>
+                            <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource Brush.GlassEdge}" BorderThickness="1" CornerRadius="20"/>
                             <Border x:Name="hover" CornerRadius="20" Background="{DynamicResource Brush.SurfaceHover}" Opacity="0" IsHitTestVisible="False"/>
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="hover" Property="Opacity" Value="1"/>
+                                <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+                                <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.18"/></Storyboard></BeginStoryboard></Trigger.ExitActions>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="bd" Property="Opacity" Value="0.8"/>
+                                <Setter TargetName="bd" Property="Opacity" Value="0.82"/>
+                                <Trigger.EnterActions><BeginStoryboard><Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="GlassScale" Storyboard.TargetProperty="ScaleX" To="0.97" Duration="0:0:0.08"/>
+                                    <DoubleAnimation Storyboard.TargetName="GlassScale" Storyboard.TargetProperty="ScaleY" To="0.97" Duration="0:0:0.08"/>
+                                </Storyboard></BeginStoryboard></Trigger.EnterActions>
+                                <Trigger.ExitActions><BeginStoryboard><Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="GlassScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.15"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+                                    <DoubleAnimation Storyboard.TargetName="GlassScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.15"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+                                </Storyboard></BeginStoryboard></Trigger.ExitActions>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter TargetName="bd" Property="Opacity" Value="0.45"/>
@@ -319,14 +340,73 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="bd" Background="{DynamicResource Brush.SubCard}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="14" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
+                        <Grid RenderTransformOrigin="0.5,0.5">
+                            <Grid.RenderTransform><ScaleTransform x:Name="ChipScale" ScaleX="1" ScaleY="1"/></Grid.RenderTransform>
+                            <Border x:Name="bd" Background="{DynamicResource Brush.SubCard}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="14"/>
+                            <Border x:Name="hover" Background="{DynamicResource Brush.SurfaceHover}" BorderBrush="{DynamicResource Brush.BorderHover}" BorderThickness="1" CornerRadius="14" Opacity="0" IsHitTestVisible="False"/>
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource Brush.SurfaceHover}"/>
-                                <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource Brush.BorderHover}"/>
                                 <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}"/>
+                                <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+                                <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.16"/></Storyboard></BeginStoryboard></Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Trigger.EnterActions><BeginStoryboard><Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="ChipScale" Storyboard.TargetProperty="ScaleX" To="0.95" Duration="0:0:0.07"/>
+                                    <DoubleAnimation Storyboard.TargetName="ChipScale" Storyboard.TargetProperty="ScaleY" To="0.95" Duration="0:0:0.07"/>
+                                </Storyboard></BeginStoryboard></Trigger.EnterActions>
+                                <Trigger.ExitActions><BeginStoryboard><Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="ChipScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.12"/>
+                                    <DoubleAnimation Storyboard.TargetName="ChipScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.12"/>
+                                </Storyboard></BeginStoryboard></Trigger.ExitActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- Компактная вкладка переключателя сцен на Главной -->
+        <Style x:Key="ScenePillRadioStyle" TargetType="RadioButton">
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Foreground" Value="{DynamicResource Brush.TextSecondary}"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource ModernFocusVisual}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Grid RenderTransformOrigin="0.5,0.5">
+                            <Grid.RenderTransform><ScaleTransform x:Name="PillScale" ScaleX="1" ScaleY="1"/></Grid.RenderTransform>
+                            <Border x:Name="hover" Background="{DynamicResource Brush.SurfaceHover}" CornerRadius="14" Opacity="0" IsHitTestVisible="False"/>
+                            <Border x:Name="active" Background="{DynamicResource Brush.Primary}" CornerRadius="14" Opacity="0" IsHitTestVisible="False"/>
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}"/>
+                                <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+                                <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.16"/></Storyboard></BeginStoryboard></Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.OnPrimary}"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="active" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+                                <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="active" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.14"/></Storyboard></BeginStoryboard></Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Trigger.EnterActions><BeginStoryboard><Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="PillScale" Storyboard.TargetProperty="ScaleX" To="0.95" Duration="0:0:0.07"/>
+                                    <DoubleAnimation Storyboard.TargetName="PillScale" Storyboard.TargetProperty="ScaleY" To="0.95" Duration="0:0:0.07"/>
+                                </Storyboard></BeginStoryboard></Trigger.EnterActions>
+                                <Trigger.ExitActions><BeginStoryboard><Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="PillScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.12"/>
+                                    <DoubleAnimation Storyboard.TargetName="PillScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.12"/>
+                                </Storyboard></BeginStoryboard></Trigger.ExitActions>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -394,6 +474,7 @@
             <!-- Мягкий свет + 3D-кубы + рифлёное стекло (Controls/AmbientScene.cs) -->
             <controls:AmbientScene Grid.ColumnSpan="2"
                                    Mode="{Binding SceneMode}"
+                                   SceneStyle="{Binding SceneStyle}"
                                    IsHero="{Binding IsHomeView}"
                                    ShowCubes="{Binding EnableAmbientGlow}"
                                    ShowRibs="{Binding EnableWaveEffect}"
@@ -625,12 +706,61 @@
                                     <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
 
-                                <!-- Hero: статус и главное действие; справа — сцена с кубами -->
+                                <!-- Быстрый переключатель сцены на Главной (правый верхний угол Hero) -->
+                                <Border Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,12,0,0"
+                                        CornerRadius="17" Padding="3" Background="{DynamicResource Brush.Glass}"
+                                        BorderBrush="{DynamicResource Brush.GlassEdge}" BorderThickness="1"
+                                        ToolTip="Выбрать фоновую сцену">
+                                    <StackPanel Orientation="Horizontal">
+                                        <RadioButton GroupName="HomeSceneStyle" Style="{StaticResource ScenePillRadioStyle}" Content="Кубы"
+                                                     IsChecked="{Binding IsSceneClassic, Mode=OneWay}" Command="{Binding SetSceneStyleCommand}" CommandParameter="ClassicCubes"/>
+                                        <RadioButton GroupName="HomeSceneStyle" Style="{StaticResource ScenePillRadioStyle}" Content="Deep Sea" Margin="2,0,0,0"
+                                                     IsChecked="{Binding IsSceneDeepSea, Mode=OneWay}" Command="{Binding SetSceneStyleCommand}" CommandParameter="DeepSea"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Hero: статус и главное действие; справа — сцена -->
                                 <StackPanel Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center" MaxWidth="430" Margin="0,0,0,12">
                                     <Border HorizontalAlignment="Left" CornerRadius="12" Padding="10,4,12,4" Background="{DynamicResource Brush.Glass}" BorderBrush="{DynamicResource Brush.GlassEdge}" BorderThickness="1">
                                         <StackPanel Orientation="Horizontal">
-                                            <Ellipse Width="6" Height="6" VerticalAlignment="Center" Fill="{Binding StatusColor}"/>
-                                            <TextBlock Text="{Binding StatusText}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Brush.TextSecondary}" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                            <Grid Width="12" Height="12" VerticalAlignment="Center">
+                                                <Ellipse Width="12" Height="12" Fill="Transparent" Stroke="{Binding StatusColor}" StrokeThickness="1.2" Opacity="0" RenderTransformOrigin="0.5,0.5">
+                                                    <Ellipse.RenderTransform><ScaleTransform ScaleX="0.65" ScaleY="0.65"/></Ellipse.RenderTransform>
+                                                    <Ellipse.Style>
+                                                        <Style TargetType="Ellipse">
+                                                            <Style.Triggers>
+                                                                <MultiDataTrigger>
+                                                                    <MultiDataTrigger.Conditions>
+                                                                        <Condition Binding="{Binding SceneMode}" Value="On"/>
+                                                                        <Condition Binding="{Binding EnableAnimations}" Value="True"/>
+                                                                        <Condition Binding="{Binding IsHomeView}" Value="True"/>
+                                                                    </MultiDataTrigger.Conditions>
+                                                                    <MultiDataTrigger.EnterActions>
+                                                                        <BeginStoryboard x:Name="HeroStatusPulse">
+                                                                            <Storyboard RepeatBehavior="Forever">
+                                                                                <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0.65" To="0" Duration="0:0:2.2">
+                                                                                    <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                                                                                </DoubleAnimation>
+                                                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" From="0.65" To="1.75" Duration="0:0:2.2">
+                                                                                    <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                                                                                </DoubleAnimation>
+                                                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="0.65" To="1.75" Duration="0:0:2.2">
+                                                                                    <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction>
+                                                                                </DoubleAnimation>
+                                                                            </Storyboard>
+                                                                        </BeginStoryboard>
+                                                                    </MultiDataTrigger.EnterActions>
+                                                                    <MultiDataTrigger.ExitActions>
+                                                                        <StopStoryboard BeginStoryboardName="HeroStatusPulse"/>
+                                                                    </MultiDataTrigger.ExitActions>
+                                                                </MultiDataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Ellipse.Style>
+                                                </Ellipse>
+                                                <Ellipse Width="6" Height="6" HorizontalAlignment="Center" VerticalAlignment="Center" Fill="{Binding StatusColor}"/>
+                                            </Grid>
+                                            <TextBlock Text="{Binding StatusText}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Brush.TextSecondary}" Margin="6,0,0,0" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </Border>
                                     <TextBlock Text="{Binding OverallStatusTitle}" FontSize="40" FontWeight="Light" TextWrapping="Wrap" LineHeight="46" Margin="0,18,0,0"/>
@@ -725,7 +855,7 @@
                                                     <TextBlock Text="{Binding UptimeDisplay}" FontSize="14" FontWeight="SemiBold" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
                                                 </StackPanel>
                                                 <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,8,10">
-                                                    <TextBlock Text="Память winws" FontSize="11.5" Foreground="{DynamicResource Brush.TextMuted}"/>
+                                                    <TextBlock Text="Память winws2" FontSize="11.5" Foreground="{DynamicResource Brush.TextMuted}"/>
                                                     <TextBlock Text="{Binding MemoryDisplay}" FontSize="14" FontWeight="SemiBold" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
                                                 </StackPanel>
                                                 <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,8,10">
@@ -754,8 +884,13 @@
                                     <ContentControl Style="{StaticResource Icon}" Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource Brush.TextPrimary}" Content="{StaticResource Icon.Shield}"/>
                                 </Border>
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                    <TextBlock Text="Zapret" Style="{StaticResource Text.PageTitle}"/>
-                                    <TextBlock Text="Обход DPI-блокировок через winws." Style="{StaticResource Text.PageSubtitle}" Margin="0,2,0,0"/>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Zapret" Style="{StaticResource Text.PageTitle}"/>
+                                        <Border Background="{DynamicResource Brush.AccentSoft}" CornerRadius="5" Padding="7,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding ZapretVersionText}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Accent}" />
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Text="Обход DPI-блокировок через Zapret 2 (winws2)." Style="{StaticResource Text.PageSubtitle}" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Grid>
 
@@ -783,7 +918,7 @@
                                     <Border Style="{StaticResource Divider}" Margin="0,18,0,16"/>
                                     <TextBlock Text="Режим запуска" Style="{StaticResource Text.FieldLabel}" Margin="0,0,0,8"/>
                                     <WrapPanel IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}">
-                                        <RadioButton GroupName="ZapretRunMode" Content="Автономный процесс (winws)" IsChecked="{Binding IsStandaloneMode, Mode=OneWay}" Command="{Binding SetStandaloneModeCommand}" Style="{StaticResource ChoiceRadioButtonStyle}"/>
+                                        <RadioButton GroupName="ZapretRunMode" Content="Автономный процесс (winws2)" IsChecked="{Binding IsStandaloneMode, Mode=OneWay}" Command="{Binding SetStandaloneModeCommand}" Style="{StaticResource ChoiceRadioButtonStyle}"/>
                                         <RadioButton GroupName="ZapretRunMode" Content="Служба Windows" IsChecked="{Binding IsServiceMode, Mode=OneWay}" Command="{Binding SetServiceModeCommand}" Style="{StaticResource ChoiceRadioButtonStyle}"/>
                                     </WrapPanel>
                                 </StackPanel>
@@ -805,7 +940,7 @@
                                             </Border>
                                             <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
                                                 <TextBlock Text="Стратегия" Style="{StaticResource SettingLabel}"/>
-                                                <TextBlock Text="Пресет параметров winws" Style="{StaticResource SettingHint}"/>
+                                                <TextBlock Text="Пресет параметров winws2" Style="{StaticResource SettingHint}"/>
                                             </StackPanel>
                                             <TextBlock Grid.Column="2" Text="{Binding SelectedConfig.DisplayName}" Style="{StaticResource Text.Caption}" FontSize="12.5" VerticalAlignment="Center" MaxWidth="240" TextTrimming="CharacterEllipsis" Margin="0,0,8,0"/>
                                             <ContentControl Grid.Column="3" Style="{StaticResource Icon}" Width="15" Height="15" Foreground="{DynamicResource Brush.TextMuted}" Content="{StaticResource Icon.ChevronRight}"/>
@@ -869,6 +1004,35 @@
                                     </Button>
                                 </StackPanel>
                             </Border>
+
+                            <TextBlock Text="YouTube WS (Zapret 2.0)" Style="{StaticResource SectionTitle}"/>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,12,0">
+                                            <TextBlock Text="Режим Googlevideo (wssize)" Style="{StaticResource SettingLabel}"/>
+                                            <TextBlock Text="{Binding YouTubeWsDescription}" Style="{StaticResource SettingHint}"/>
+                                        </StackPanel>
+                                        <Border Grid.Column="1" Style="{StaticResource Chip}" VerticalAlignment="Center">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Ellipse Style="{StaticResource Dot}" Width="7" Height="7" Fill="{Binding YouTubeWsBadgeColor}"/>
+                                                <TextBlock Text="{Binding YouTubeWsStatus}" FontSize="12" Foreground="{DynamicResource Brush.TextSecondary}" Margin="6,0,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+                                    <WrapPanel>
+                                        <RadioButton GroupName="YouTubeWsMode" Content="ws-disorder (по умолчанию)" Style="{StaticResource ChoiceRadioButtonStyle}" IsChecked="{Binding IsYouTubeWsDisorder, Mode=OneWay}" Command="{Binding SetYouTubeWsModeCommand}" CommandParameter="ws-disorder"/>
+                                        <RadioButton GroupName="YouTubeWsMode" Content="ws-disorder2" Style="{StaticResource ChoiceRadioButtonStyle}" IsChecked="{Binding IsYouTubeWsDisorder2, Mode=OneWay}" Command="{Binding SetYouTubeWsModeCommand}" CommandParameter="ws-disorder2"/>
+                                        <RadioButton GroupName="YouTubeWsMode" Content="ws-fake" Style="{StaticResource ChoiceRadioButtonStyle}" IsChecked="{Binding IsYouTubeWsFake, Mode=OneWay}" Command="{Binding SetYouTubeWsModeCommand}" CommandParameter="ws-fake"/>
+                                        <RadioButton GroupName="YouTubeWsMode" Content="Отключён" Style="{StaticResource ChoiceRadioButtonStyle}" IsChecked="{Binding IsYouTubeWsDisabled, Mode=OneWay}" Command="{Binding SetYouTubeWsModeCommand}" CommandParameter="disabled"/>
+                                    </WrapPanel>
+                                    <TextBlock Text="Отдельный профиль для googlevideo.com с уменьшением TCP-окна (wssize). При активном режиме тест YouTube CDN в «Диагностике» может вести себя нестабильно — проверяйте загрузку видео напрямую." Style="{StaticResource SettingHint}" Margin="0,10,0,0"/>
+                                </StackPanel>
+                            </Border>
                         </StackPanel>
                     </ScrollViewer>
 
@@ -883,7 +1047,7 @@
                                 </Border>
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                     <TextBlock Text="Пресеты" Style="{StaticResource Text.PageTitle}"/>
-                                    <TextBlock Text="Стратегии обхода для winws. Выбранный пресет применяется сразу." Style="{StaticResource Text.PageSubtitle}" Margin="0,2,0,0"/>
+                                    <TextBlock Text="Стратегии обхода для Zapret 2 (winws2). Выбранный пресет применяется сразу." Style="{StaticResource Text.PageSubtitle}" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </Grid>
 
@@ -999,6 +1163,8 @@
                                         </StackPanel>
                                     </Grid>
                                     <TextBlock Text="Диапазон портов, например 1024-65535." Style="{StaticResource SettingHint}" Margin="0,8,0,0"/>
+                                    <TextBlock Text="{Binding GameFilterValidationError}" FontSize="12.5" Foreground="{DynamicResource Brush.Danger}" TextWrapping="Wrap" Margin="0,8,0,0"
+                                               Visibility="{Binding HasGameFilterValidationError, Converter={StaticResource BoolToVis}}"/>
                                     <Button Content="Сохранить и применить" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Left" Margin="0,18,0,0" Command="{Binding ApplyGameFilterCommand}"/>
                                 </StackPanel>
                             </Border>
@@ -1098,7 +1264,7 @@
                                 <StackPanel>
                                     <Grid>
                                         <StackPanel VerticalAlignment="Center">
-                                            <TextBlock Text="Проверка пользовательских доменов" FontSize="14.5" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Text}"/>
+                                            <TextBlock Text="Проверка пользовательских доменов" FontSize="14.5" FontWeight="SemiBold" Foreground="{DynamicResource Brush.TextPrimary}"/>
                                             <TextBlock Text="Доступность ваших доменов из текущего списка (list-general-user.txt)." Style="{StaticResource SettingHint}"/>
                                         </StackPanel>
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
@@ -1131,7 +1297,7 @@
                                                             <ColumnDefinition Width="Auto"/>
                                                         </Grid.ColumnDefinitions>
                                                         <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
-                                                            <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                                            <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Brush.TextPrimary}" TextTrimming="CharacterEllipsis"/>
                                                             <TextBlock Text="{Binding Details}" Style="{StaticResource Text.Caption}" FontSize="11" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                                                         </StackPanel>
                                                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
@@ -1201,7 +1367,7 @@
                             <!-- Benchmark -->
                             <StackPanel Margin="0,28,0,10">
                                 <TextBlock Text="Бенчмарк пресетов" Style="{StaticResource Text.Section}"/>
-                                <TextBlock Text="Сравнение стратегий winws для вашего провайдера." Style="{StaticResource SettingHint}"/>
+                                <TextBlock Text="Сравнение стратегий winws2 для вашего провайдера." Style="{StaticResource SettingHint}"/>
                             </StackPanel>
 
                             <Border Style="{StaticResource Card}" Padding="24,28"
@@ -1211,7 +1377,7 @@
                                         <ContentControl Style="{StaticResource TileIcon}" Content="{StaticResource Icon.Layers}"/>
                                     </Border>
                                     <TextBlock Text="Бенчмарк ещё не запускался" Style="{StaticResource SettingLabel}" HorizontalAlignment="Center" Margin="0,14,0,0"/>
-                                    <TextBlock Text="Приложение по очереди проверит стратегии (ALT 11, ALT 10, FAKE TLS и другие) и подскажет лучшую для вашего провайдера."
+                                    <TextBlock Text="Приложение по очереди проверит стратегии Zapret 2 (ALT 14, ALT 11, FAKE TLS AUTO ALT 4 и другие) и подскажет лучшую для вашего провайдера."
                                                Style="{StaticResource SettingHint}" TextAlignment="Center" Margin="0,4,0,0"/>
                                     <Button Content="Запустить бенчмарк" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Center" Margin="0,16,0,0" Command="{Binding RunBenchmarkCommand}"/>
                                 </StackPanel>
@@ -1374,6 +1540,81 @@
                                 </StackPanel>
                             </Grid>
 
+                            <!-- App Self-Update (GitHub Releases) -->
+                            <TextBlock Text="Обновление приложения" Style="{StaticResource SectionTitle}" Margin="0,24,0,10"/>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="ZapretDesktop" FontSize="14.5" FontWeight="SemiBold" Foreground="{DynamicResource Brush.TextPrimary}" />
+
+                                                <!-- Текущая версия -->
+                                                <Border Background="{DynamicResource Brush.AccentSoft}" CornerRadius="4" Padding="6,2" Margin="8,0,0,0" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding CurrentAppVersion, StringFormat=v{0}}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Accent}" />
+                                                </Border>
+
+                                                <!-- Бейдж доступной новой версии -->
+                                                <Border Background="#2222C55E" CornerRadius="4" Padding="6,2" Margin="6,0,0,0" VerticalAlignment="Center"
+                                                        Visibility="{Binding HasAppUpdate, Converter={StaticResource BoolToVis}}">
+                                                    <TextBlock Text="{Binding LatestAppVersion, StringFormat=Новая v{0}}" FontSize="11.5" FontWeight="SemiBold" Foreground="#4ADE80" />
+                                                </Border>
+                                            </StackPanel>
+
+                                            <!-- Строка статуса -->
+                                            <TextBlock Text="{Binding AppUpdateStatusMessage}" FontSize="12" Foreground="{DynamicResource Brush.TextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                        </StackPanel>
+
+                                        <!-- Кнопки управления -->
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                                            <Button Content="Проверить" Command="{Binding CheckAppUpdateCommand}" Style="{StaticResource SecondaryButton}" Padding="14,7" />
+                                            <Button Content="Обновить и перезапустить" Command="{Binding ApplyAppUpdateCommand}" Style="{StaticResource AccentButtonStyle}" Padding="14,7" Margin="8,0,0,0"
+                                                    Visibility="{Binding HasAppUpdate, Converter={StaticResource BoolToVis}}" />
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <!-- Индикатор проверки -->
+                                    <ProgressBar IsIndeterminate="True" Height="3" Margin="0,10,0,0"
+                                                 Visibility="{Binding IsCheckingAppUpdate, Converter={StaticResource BoolToVis}}" />
+
+                                    <!-- Индикатор прогресса скачивания -->
+                                    <StackPanel Margin="0,8,0,4" Visibility="{Binding IsAppUpdateDownloading, Converter={StaticResource BoolToVis}}">
+                                        <Grid Margin="0,0,0,4">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="Загрузка новой версии..." FontSize="12" Foreground="{DynamicResource Brush.TextSecondary}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding AppUpdateProgressPercent, StringFormat={}{0:F0}%}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Brush.TextPrimary}" />
+                                        </Grid>
+                                        <ProgressBar Minimum="0" Maximum="100" Value="{Binding AppUpdateProgressPercent, Mode=OneWay}" Height="6" />
+                                    </StackPanel>
+
+                                    <!-- Список изменений (Release Notes) -->
+                                    <Border Background="{DynamicResource Brush.SubCard}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,10,0,0"
+                                            Visibility="{Binding HasAppUpdate, Converter={StaticResource BoolToVis}}">
+                                        <StackPanel>
+                                            <Grid Margin="0,0,0,6">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{Binding LatestAppVersion, StringFormat=Что нового в v{0}}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource Brush.TextPrimary}" />
+                                                <TextBlock Grid.Column="1" Text="{Binding AppUpdatePublishedDate}" FontSize="11.5" Foreground="{DynamicResource Brush.TextSecondary}" />
+                                            </Grid>
+                                            <ScrollViewer MaxHeight="140" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                                <TextBlock Text="{Binding AppUpdateChangelog}" FontSize="12" LineHeight="18" Foreground="{DynamicResource Brush.TextSecondary}" TextWrapping="Wrap" />
+                                            </ScrollViewer>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+
                             <!-- Appearance -->
                             <TextBlock Text="Внешний вид" Style="{StaticResource SectionTitle}" Margin="0,24,0,10"/>
                             <Border Style="{StaticResource Card}">
@@ -1474,7 +1715,7 @@
                                         </Grid.ColumnDefinitions>
                                         <StackPanel>
                                             <TextBlock Text="Показатели на главной" Style="{StaticResource SettingLabel}"/>
-                                            <TextBlock Text="Время работы, память winws и пинг" Style="{StaticResource SettingHint}"/>
+                                            <TextBlock Text="Время работы, память winws2 и пинг" Style="{StaticResource SettingHint}"/>
                                         </StackPanel>
                                         <ToggleButton Grid.Column="1" Style="{StaticResource FluentToggleSwitchStyle}" VerticalAlignment="Center" IsChecked="{Binding ShowTelemetryCard}"/>
                                     </Grid>
@@ -1492,19 +1733,36 @@
                                         </Grid.ColumnDefinitions>
                                         <StackPanel>
                                             <TextBlock Text="Фоновая сцена" Style="{StaticResource SettingLabel}"/>
-                                            <TextBlock Text="3D-блоки следуют за курсором и собираются при включении" Style="{StaticResource SettingHint}"/>
+                                            <TextBlock Text="3D-кубы с космос-шейдером или живые волны Deep Sea" Style="{StaticResource SettingHint}"/>
                                         </StackPanel>
                                         <ToggleButton Grid.Column="1" Style="{StaticResource FluentToggleSwitchStyle}" VerticalAlignment="Center" IsChecked="{Binding EnableAmbientGlow}"/>
                                     </Grid>
                                     <Border Style="{StaticResource Divider}" Margin="0,16"/>
                                     <Grid>
                                         <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="200"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="Стиль сцены" Style="{StaticResource SettingLabel}"/>
+                                            <TextBlock Text="{Binding SceneStyleDescription}" Style="{StaticResource SettingHint}" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                        <WrapPanel Grid.Column="1" Margin="0,0,0,-8">
+                                            <RadioButton GroupName="SettingsSceneStyle" Content="Кубы" Style="{StaticResource ChoiceRadioButtonStyle}"
+                                                         IsChecked="{Binding IsSceneClassic, Mode=OneWay}" Command="{Binding SetSceneStyleCommand}" CommandParameter="ClassicCubes"/>
+                                            <RadioButton GroupName="SettingsSceneStyle" Content="Deep Sea" Style="{StaticResource ChoiceRadioButtonStyle}"
+                                                         IsChecked="{Binding IsSceneDeepSea, Mode=OneWay}" Command="{Binding SetSceneStyleCommand}" CommandParameter="DeepSea"/>
+                                        </WrapPanel>
+                                    </Grid>
+                                    <Border Style="{StaticResource Divider}" Margin="0,16"/>
+                                    <Grid IsEnabled="{Binding IsSceneClassic}">
+                                        <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel>
                                             <TextBlock Text="ESP-рамки" Style="{StaticResource SettingLabel}"/>
-                                            <TextBlock Text="Рамки с подписями вокруг блоков, как в читах" Style="{StaticResource SettingHint}"/>
+                                            <TextBlock Text="Рамки с подписями вокруг блоков в стиле «Кубы»" Style="{StaticResource SettingHint}"/>
                                         </StackPanel>
                                         <ToggleButton Grid.Column="1" Style="{StaticResource FluentToggleSwitchStyle}" VerticalAlignment="Center" IsChecked="{Binding EnableEspOverlay}"/>
                                     </Grid>
@@ -1557,7 +1815,7 @@
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Margin="0,0,16,0">
                                             <TextBlock Text="Включать обход при запуске" Style="{StaticResource SettingLabel}"/>
-                                            <TextBlock Text="winws стартует вместе с приложением" Style="{StaticResource SettingHint}"/>
+                                            <TextBlock Text="winws2 стартует вместе с приложением" Style="{StaticResource SettingHint}"/>
                                         </StackPanel>
                                         <ToggleButton Grid.Column="1" Style="{StaticResource FluentToggleSwitchStyle}" VerticalAlignment="Center" IsChecked="{Binding AutoStartProtectionWithApp}"/>
                                     </Grid>
@@ -1687,12 +1945,32 @@
                             <TextBlock Text="Обслуживание" Style="{StaticResource SectionTitle}"/>
                             <Border Style="{StaticResource Card}">
                                 <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                        <TextBlock Text="Ядро обхода DPI" Style="{StaticResource SettingLabel}" VerticalAlignment="Center"/>
+                                        <Border Background="{DynamicResource Brush.AccentSoft}" CornerRadius="4" Padding="6,2" Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding ZapretVersionText, StringFormat='Zapret {0} (winws2)'}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Accent}"/>
+                                        </Border>
+                                    </StackPanel>
                                     <WrapPanel>
                                         <Button Content="Очистить кэш Discord" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Command="{Binding ClearDiscordCacheCommand}"/>
                                         <Button Content="Поиск конфликтов" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Command="{Binding CheckConflictsCommand}"/>
                                         <Button Content="Проверить обновления движка" Style="{StaticResource SecondaryButton}" Command="{Binding CheckUpdatesNowCommand}"/>
                                     </WrapPanel>
-                                    <TextBlock Text="{Binding MaintenanceStatusMessage}" Margin="0,12,0,0">
+                                    <TextBlock Text="{Binding UpdateStatusMessage}" Margin="0,12,0,0">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource SettingHint}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding UpdateStatusMessage}" Value="">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding UpdateStatusMessage}" Value="{x:Null}">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding MaintenanceStatusMessage}" Margin="0,8,0,0">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock" BasedOn="{StaticResource SettingHint}">
                                                 <Style.Triggers>
@@ -1706,81 +1984,6 @@
                                             </Style>
                                         </TextBlock.Style>
                                     </TextBlock>
-                                </StackPanel>
-                            </Border>
-
-                            <!-- App Self-Update (GitHub Releases) -->
-                            <TextBlock Text="Обновление приложения" Style="{StaticResource SectionTitle}"/>
-                            <Border Style="{StaticResource Card}">
-                                <StackPanel>
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
-
-                                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock Text="ZapretDesktop" FontSize="14.5" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Text}" />
-
-                                                <!-- Текущая версия -->
-                                                <Border Background="{DynamicResource Brush.AccentSoft}" CornerRadius="4" Padding="6,2" Margin="8,0,0,0" VerticalAlignment="Center">
-                                                    <TextBlock Text="{Binding CurrentAppVersion, StringFormat=v{0}}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Accent}" />
-                                                </Border>
-
-                                                <!-- Бейдж доступной новой версии -->
-                                                <Border Background="#2222C55E" CornerRadius="4" Padding="6,2" Margin="6,0,0,0" VerticalAlignment="Center"
-                                                        Visibility="{Binding HasAppUpdate, Converter={StaticResource BoolToVis}}">
-                                                    <TextBlock Text="{Binding LatestAppVersion, StringFormat=Новая v{0}}" FontSize="11.5" FontWeight="SemiBold" Foreground="#4ADE80" />
-                                                </Border>
-                                            </StackPanel>
-
-                                            <!-- Строка статуса -->
-                                            <TextBlock Text="{Binding AppUpdateStatusMessage}" FontSize="12" Foreground="{DynamicResource Brush.TextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
-                                        </StackPanel>
-
-                                        <!-- Кнопки управления -->
-                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
-                                            <Button Content="Проверить" Command="{Binding CheckAppUpdateCommand}" Style="{StaticResource SecondaryButton}" Padding="14,7" />
-                                            <Button Content="Обновить и перезапустить" Command="{Binding ApplyAppUpdateCommand}" Style="{StaticResource AccentButtonStyle}" Padding="14,7" Margin="8,0,0,0"
-                                                    Visibility="{Binding HasAppUpdate, Converter={StaticResource BoolToVis}}" />
-                                        </StackPanel>
-                                    </Grid>
-
-                                    <!-- Индикатор проверки -->
-                                    <ProgressBar IsIndeterminate="True" Height="3" Margin="0,10,0,0"
-                                                 Visibility="{Binding IsCheckingAppUpdate, Converter={StaticResource BoolToVis}}" />
-
-                                    <!-- Индикатор прогресса скачивания -->
-                                    <StackPanel Margin="0,8,0,4" Visibility="{Binding IsAppUpdateDownloading, Converter={StaticResource BoolToVis}}">
-                                        <Grid Margin="0,0,0,4">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0" Text="Загрузка новой версии..." FontSize="12" Foreground="{DynamicResource Brush.TextSecondary}" />
-                                            <TextBlock Grid.Column="1" Text="{Binding AppUpdateProgressPercent, StringFormat={}{0:F0}%}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Text}" />
-                                        </Grid>
-                                        <ProgressBar Minimum="0" Maximum="100" Value="{Binding AppUpdateProgressPercent, Mode=OneWay}" Height="6" />
-                                    </StackPanel>
-
-                                    <!-- Список изменений (Release Notes) -->
-                                    <Border Background="{DynamicResource Brush.SubCard}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,10,0,0"
-                                            Visibility="{Binding HasAppUpdate, Converter={StaticResource BoolToVis}}">
-                                        <StackPanel>
-                                            <Grid Margin="0,0,0,6">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*" />
-                                                    <ColumnDefinition Width="Auto" />
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock Grid.Column="0" Text="{Binding LatestAppVersion, StringFormat=Что нового в v{0}}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Text}" />
-                                                <TextBlock Grid.Column="1" Text="{Binding AppUpdatePublishedDate}" FontSize="11.5" Foreground="{DynamicResource Brush.TextSecondary}" />
-                                            </Grid>
-                                            <ScrollViewer MaxHeight="140" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                                                <TextBlock Text="{Binding AppUpdateChangelog}" FontSize="12" LineHeight="18" Foreground="{DynamicResource Brush.TextSecondary}" TextWrapping="Wrap" />
-                                            </ScrollViewer>
-                                        </StackPanel>
-                                    </Border>
                                 </StackPanel>
                             </Border>
                         </StackPanel>
@@ -1802,7 +2005,7 @@
                                     </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock Text="Журнал" Style="{StaticResource Text.PageTitle}"/>
-                                        <TextBlock Text="События приложения и вывод winws." Style="{StaticResource Text.PageSubtitle}" Margin="0,2,0,0"/>
+                                        <TextBlock Text="События приложения и вывод winws2." Style="{StaticResource Text.PageSubtitle}" Margin="0,2,0,0"/>
                                     </StackPanel>
                                 </Grid>
                             </StackPanel>

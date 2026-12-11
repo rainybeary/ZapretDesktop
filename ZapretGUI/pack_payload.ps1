@@ -40,13 +40,13 @@ $zapretDir = Get-ChildItem -Path $parentDir -Directory |
         $_.Name -ne "Release" -and 
         $_.Name -ne "_backups" -and 
         ($_.Name -like "zapret*" -or $_.Name -like "ZapretUI*") -and 
-        (Test-Path (Join-Path $_.FullName "bin\winws.exe")) 
+        (Test-Path (Join-Path $_.FullName "bin\winws2.exe")) 
     } | 
     Sort-Object LastWriteTime -Descending | 
     Select-Object -First 1
 
 if (-not $zapretDir) {
-    throw "Valid Zapret backend directory containing bin\winws.exe not found in $parentDir"
+    throw "Valid Zapret 2 backend directory containing bin\winws2.exe not found in $parentDir"
 }
 
 Write-Host "Found Zapret backend directory: $($zapretDir.FullName)"
@@ -58,7 +58,7 @@ if (-not (Test-Path $payloadDir)) {
 
 $zapretZip = Join-Path $payloadDir "zapret.zip"
 Write-Host "Compressing Zapret backend..."
-$excludeRegex = '(?i)(^ZapretDesktop.*\.exe|\.old$|^tgproxy\\|^app_icon\.|^\.git|\.zip$|\.log$|\.tmp$|lists[\\/].*-user\.txt$|ipset-all\.txt\.backup$|utils[\\/].*\.enabled$|bin[\\/]ACTIVE_.*\.bin$|__pycache__)'
+$excludeRegex = '(?i)(^ZapretDesktop.*\.exe|\.old$|^tgproxy\\|^app_icon\.|^\.git|\.zip$|\.log$|\.tmp$|lists[\\/].*-user\.txt$|ipset-all\.txt\.backup$|utils[\\/].*\.enabled$|utils[\\/]test results[\\/]|__pycache__)'
 Create-SafeZipArchive $zapretDir.FullName $zapretZip $excludeRegex
 
 # Locate tgproxy directory

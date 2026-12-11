@@ -11,7 +11,7 @@
     <ApplicationIcon>Assets\app_icon.ico</ApplicationIcon>
     <AssemblyName>ZapretDesktop</AssemblyName>
     <RootNamespace>ZapretGUI</RootNamespace>
-    <Version>2.1.0</Version>
+    <Version>2.2.0</Version>
     <!-- Single-file self-contained deployment properties -->
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
@@ -40,6 +40,7 @@
     <Resource Include="Assets\app_icon.ico" />
     <Resource Include="Assets\app_icon.png" />
     <Resource Include="Fonts\*.ttf" />
+    <Resource Include="Shaders\*.ps" />
   </ItemGroup>
 
   <ItemGroup>
